@@ -345,6 +345,8 @@
       .hero-text .hero-lead,
       .hero-text .hero-bio { text-align: center; }
       .hero-text .hero-cta { justify-content: center; }
+      .hero-now-list li { padding-left: 0; }
+      .hero-now-list li::before { display: none; }
       .hero-photo { max-width: 420px; margin-inline: auto; width: 100%; }
     }
 
@@ -453,9 +455,57 @@
       line-height: 1.7;
       text-align: left;
       margin-inline: 0;
-      margin-bottom: 38px;
+      margin-bottom: 28px;
       animation: fadeUpEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
     }
+
+    .hero-now {
+      max-width: 64ch;
+      margin-bottom: 36px;
+      animation: fadeUpEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.27s both;
+    }
+    .hero-now-label {
+      font-size: var(--t-small);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 10px;
+    }
+    .hero-now-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+    .hero-now-list li {
+      position: relative;
+      padding-left: 18px;
+      line-height: 1.55;
+      color: var(--content-2);
+    }
+    .hero-now-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+    .hero-now-list strong {
+      display: block;
+      font-weight: 600;
+      color: var(--content);
+    }
+    .hero-now-list a {
+      color: var(--signal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-now-list a:hover { color: var(--signal-hover); }
 
     .hero-cta {
       display: flex;
@@ -1304,6 +1354,20 @@
           I'm an Information Systems Engineer. I've worked on product development, data platforms and applied AI, from radar console decoders for the Argentine Navy to an app that scores cattle body condition from a photo. I like the problems where the software has to hold up in the field, not just in a demo.
         </p>
 
+        <div class="hero-now">
+          <p class="hero-now-label" data-i18n="now.label">Currently</p>
+          <ul class="hero-now-list">
+            <li>
+              <strong data-i18n="now.weRole">Full Stack &amp; AI Engineer at We Latam</strong>
+              <span data-i18n="now.weDesc">Building MatchMe, a platform where AI matches companies' campaigns with the creators who apply, powered by the OpenAI API.</span>
+            </li>
+            <li>
+              <strong><span data-i18n="now.zRole">Co-Founder of</span> <a href="https://zondas.co" target="_blank" rel="noopener">Zondas.co</a></strong>
+              <span data-i18n="now.zDesc">A software factory building custom systems for businesses.</span>
+            </li>
+          </ul>
+        </div>
+
         <div class="hero-cta">
           <a href="#quote" class="btn btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
@@ -1995,6 +2059,13 @@
         a11y: { skip: 'Skip to content' },
         nav: { about: 'About', projects: 'Projects', press: 'Press', quote: 'Quote', contact: 'Contact' },
         months: { apr2026: 'April 2026', may2026: 'May 2026', jun2026: 'June 2026' },
+        now: {
+          label: 'Currently',
+          weRole: 'Full Stack & AI Engineer at We Latam',
+          weDesc: "Building MatchMe, a platform where AI matches companies' campaigns with the creators who apply, powered by the OpenAI API.",
+          zRole: 'Co-Founder of',
+          zDesc: 'A software factory building custom systems for businesses.'
+        },
         hero: {
           greeting: "Lucas Bazan",
           lead: 'I build software for the people who have to use it every day.',
@@ -2063,6 +2134,13 @@
         a11y: { skip: 'Saltar al contenido' },
         nav: { about: 'Perfil', projects: 'Proyectos', press: 'Prensa', quote: 'Cotizar', contact: 'Contacto' },
         months: { apr2026: 'Abril 2026', may2026: 'Mayo 2026', jun2026: 'Junio 2026' },
+        now: {
+          label: 'Actualmente',
+          weRole: 'Full Stack & AI Engineer en We Latam',
+          weDesc: 'Desarrollando MatchMe, una plataforma donde la IA hace el match entre las campañas de las empresas y los creadores que se postulan, con la API de OpenAI.',
+          zRole: 'Co-Founder de',
+          zDesc: 'Una software factory que desarrolla sistemas a medida para empresas.'
+        },
         hero: {
           greeting: 'Lucas Bazan',
           lead: 'Construyo software pensando en las personas que lo usan todos los días.',
